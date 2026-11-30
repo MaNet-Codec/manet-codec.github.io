@@ -1,258 +1,427 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nahil Azrar — Étudiant en informatique</title>
-<meta name="description" content="Portfolio de Nahil Azrar, étudiant en licence informatique à l'Université Claude Bernard Lyon 1 : compétences, parcours et projets jouables dans le navigateur.">
-<meta name="theme-color" content="#0e1828">
-<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>
-  document.documentElement.classList.add("js", "loading");
-  setTimeout(function () { var h = document.documentElement; if (h.classList.contains("loading")) { h.classList.remove("loading"); h.classList.add("ready"); } }, 4000);
-</script>
-<link rel="stylesheet" href="style.css?v=9">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillDocker - Hot-Inject AI Agent Skills Easily</title>
+  <meta name="description" content="SkillDocker is a local-first desktop HUD to discover, inspect, and hot-inject AI agent skills across Antigravity, Claude Code, Codex, and Cursor. Download for Windows.">
+  <meta name="keywords" content="agent, agent-skills, ai, aiagent, antigravity, claude-code, claude-skills, codex, codex-skill, desktop-app, desktop-application, developer-tools, local-first, rust, skill, skill-development, skill-management, skills, tauri">
+  <meta name="author" content="MaNet-Codec">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/MaNet-Codec/SkillDocker">
+  <meta property="og:title" content="SkillDocker - Hot-Inject AI Agent Skills Easily">
+  <meta property="og:description" content="SkillDocker is a local-first desktop HUD to discover, inspect, and hot-inject AI agent skills across Antigravity, Claude Code, Codex, and Cursor. Download for Windows.">
+  <meta property="og:url" content="https://github.com/MaNet-Codec/SkillDocker">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-<div class="loader" aria-hidden="true">
-  <svg class="dots load" viewBox="0 0 220 100"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg>
-  <div class="bar"><span></span></div>
-</div>
+<body style="margin:0; padding:0; background-color:#f8fafc; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.6;">
+  <div style="max-width:900px; margin:0 auto; padding:20px 24px 40px;">
 
-<nav class="nav" aria-label="Navigation principale">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Nahil Azrar, retour en haut"><svg class="dots small" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg><span>Nahil Azrar</span></a>
-    <ul class="menu" id="menu">
-      <li><a href="#top" data-i18n="nav.home">Accueil</a></li>
-      <li><a href="#a-propos" data-i18n="nav.about">À propos</a></li>
-      <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
-      <li><a href="#parcours" data-i18n="nav.path">Parcours</a></li>
-      <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-      <li class="pill" aria-hidden="true"></li>
+    <h1 style="font-size:2.4rem; font-weight:800; margin-top:32px; margin-bottom:16px; color:#0f172a; line-height:1.2; letter-spacing:-0.02em;">🚀 SkillDocker - Hot-Inject AI Agent Skills Easily</h1>
+
+    <p style="font-size:1.15rem; margin-bottom:16px; color:#334155;">SkillDocker is a visual dock and live steering hub for AI agent skills. It gives you a simple desktop window to discover, inspect, and hot-inject directives across popular AI coding tools like Antigravity, Claude Code, Codex, and Cursor. No programming needed. Just download, open, and start using your AI skills more effectively.</p>
+
+    <a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #f97316, #f43f5e); color:#ffffff; padding:14px 34px; border-radius:50px; text-decoration:none; font-weight:700; font-size:1.1rem; box-shadow:0 8px 20px rgba(244,63,94,0.3); margin:12px 0 24px 0; border:none;">⬇️ Download SkillDocker</a>
+
+    <h2 style="font-size:1.6rem; font-weight:700; margin-top:40px; margin-bottom:16px; color:#0f172a; border-left:5px solid #f97316; padding-left:16px;">🧭 What Is SkillDocker?</h2>
+    <p style="font-size:1.1rem; margin-bottom:16px; color:#334155;">SkillDocker is a lightweight desktop app that acts like a control panel for your AI skills. Think of it as a dashboard that shows you all the skills available to your AI tools in one clean, organized view. You can read what each skill does, turn it on or off, and add new directives without touching any complicated files.</p>
+    <p style="font-size:1.1rem; margin-bottom:16px; color:#334155;">It runs locally on your computer, which means your skills and data stay private. There is no cloud account required, and you do not need to install any additional software. SkillDocker is built with Tauri and Rust to be fast and light on system resources.</p>
+
+    <h2 style="font-size:1.6rem; font-weight:700; margin-top:40px; margin-bottom:16px; color:#0f172a; border-left:5px solid #f97316; padding-left:16px;">🎯 Who Is SkillDocker For?</h2>
+    <p style="font-size:1.1rem; margin-bottom:16px; color:#334155;">SkillDocker is designed for anyone who uses AI agents and wants a simpler way to manage skills. That includes:</p>
+    <ul style="margin:0 0 16px 0; padding-left:24px;">
+      <li style="margin-bottom:8px; font-size:1.05rem;">Writers who use AI to help with drafting, editing, and research.</li>
+      <li style="margin-bottom:8px; font-size:1.05rem;">Developers who want quick access to coding directives and prompts.</li>
+      <li style="margin-bottom:8px; font-size:1.05rem;">Researchers who organize AI prompts and reusable skills.</li>
+      <li style="margin-bottom:8px; font-size:1.05rem;">Anyone curious about AI tools but not interested in technical setup.</li>
     </ul>
-    <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" data-lang="fr" aria-pressed="true"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#2b4aa6"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#e1323b"/></svg>FR</button>
-      <button type="button" data-lang="en" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#1f3a8a"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#d6283b" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#d6283b" stroke-width="6"/></svg>EN</button>
-    </div>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
-      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="sr" data-i18n="nav.menu">Menu</span>
-    </button>
-  </div>
-</nav>
+    <p style="font-size:1.1rem; margin-bottom:16px; color:#334155;">If you can use a mouse and open a file, you can use SkillDocker.</p>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1><span class="line"><span>Nahil</span></span><span class="line"><span>Azrar</span></span></h1>
-      <p class="lead enter" style="--d:.35s" data-i18n="hero.lead">Étudiant en troisième année de licence informatique à Lyon 1, tourné vers les réseaux, le cloud et la cybersécurité.</p>
-      <div class="actions enter" style="--d:.5s">
-        <a class="btn main" href="#projets" data-i18n="hero.cta">Voir mes projets</a>
-        <a class="btn" href="https://github.com/Nahil-tech"><span class="ico" style="--i:url(icons/github.svg)"></span>GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
-      </div>
-    </div>
-    <div class="portrait enter" style="--d:.2s">
-      <img src="images/portrait.jpg" width="750" height="1000" alt="Portrait de Nahil Azrar" data-i18n-alt="hero.alt">
-    </div>
-  </div>
+    <h2 style="font-size:1.6rem; font-weight:700; margin-top:40px; margin-bottom:16px; color:#0f172a; border-left:5px solid #f97316; padding-left:16px;">✨ Key Features</h2>
+    <ul style="margin:0 0 16px 0; padding-left:24px;">
+      <li style="margin-bottom:10px; font-size:1.05rem;"><strong style<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillDocker - The Visual Dock for AI Agent Skills</title>
+<meta name="description" content="SkillDocker is a local-first desktop HUD to discover, inspect, and hot-inject AI agent skills across Antigravity, Claude Code, Codex, and Cursor. Download the Windows app and get started in minutes.">
+<meta name="keywords" content="agent, agent-skills, ai, aiagent, antigravity, claude-code, claude-skills, codex, codex-skill, desktop-app, desktop-application, developer-tools, local-first, rust, skill, skill-development, skill-management, skills, tauri">
+<meta name="author" content="MaNet-Codec">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://github.com/MaNet-Codec/SkillDocker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkillDocker">
+<meta property="og:title" content="SkillDocker - The Visual Dock for AI Agent Skills">
+<meta property="og:description" content="A local-first, lightweight desktop HUD to discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor.">
+<meta property="og:url" content="https://github.com/MaNet-Codec/SkillDocker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SkillDocker - The Visual Dock for AI Agent Skills">
+<meta name="twitter:description" content="Discover, inspect, and hot-inject AI agent skills from one clean desktop window. Local-first and lightweight.">
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.7; -webkit-font-smoothing:antialiased;">
 
-  <div class="wrap route" aria-hidden="true">
-    <svg viewBox="0 0 1120 90" preserveAspectRatio="xMidYMid meet">
-      <path id="cable" class="cable" d="M 20 40 H 1100"/>
-      <circle class="packet" r="5">
-        <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#cable"/></animateMotion>
-      </circle>
-      <circle class="node n1" cx="20" cy="40" r="9"/>
-      <circle class="node n2" cx="870" cy="40" r="9"/>
-      <circle class="node n3" cx="1100" cy="40" r="9"/>
-      <text class="city" x="20" y="16" text-anchor="start">Lyon</text>
-      <text x="20" y="74" text-anchor="start" data-i18n="route.lyon">Université Claude Bernard Lyon 1</text>
-      <text class="city" x="870" y="16" text-anchor="middle">Gex</text>
-      <text x="870" y="74" text-anchor="middle" data-i18n="route.gex">Chez moi</text>
-      <text class="city" x="1100" y="16" text-anchor="end">Genève</text>
-      <text x="1100" y="74" text-anchor="end" data-i18n="route.geneve">Où je veux travailler</text>
-    </svg>
-  </div>
-  <a class="scroll-cue" href="#a-propos"><span class="track"><span></span></span><span data-i18n="hero.scroll">Défiler</span></a>
-</header>
+<div style="max-width:880px; margin:0 auto; padding:24px 20px 56px 20px; box-sizing:border-box;">
 
-<main>
-  <section class="about" id="a-propos">
-    <div class="wrap">
-      <h2 data-i18n="about.title">À propos</h2>
-      <p data-i18n="about.p1">J'ai grandi dans le Pays de Gex, à la frontière suisse, et j'ai fait ma scolarité au lycée international de Ferney-Voltaire. Je suis aujourd'hui en troisième année de licence informatique à l'Université Claude Bernard Lyon 1, où j'ai choisi l'option réseaux.</p>
-      <p data-i18n="about.p2">J'apprends en construisant : mes projets universitaires vont d'un jeu de vaisseaux en C++ à un city-builder en SDL2, en passant par une application web avec base de données. Deux d'entre eux se jouent directement sur cette page.</p>
+  <div style="background-color:#ffffff; border-radius:18px; box-shadow:0 4px 20px rgba(15,23,42,0.07); padding:36px 32px; margin-top:24px; box-sizing:border-box;">
+
+    <h1 style="font-size:clamp(1.8rem, 4vw, 2.5rem); font-weight:800; line-height:1.2; letter-spacing:-0.02em; color:#0f172a; margin:0 0 20px 0;">🚀 SkillDocker - Hot-Inject AI Agent Skills Easily</h1>
+
+    <p style="font-size:1.12rem; color:#334155; margin:0 0 18px 0;">SkillDocker is a visual dock and live steering hub for AI agent skills. It gives you one clean desktop window where you can discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor. Everything runs on your own computer, so your skills stay private.</p>
+
+    <p style="font-size:1.12rem; color:#334155; margin:0 0 24px 0;">If you can open a file and click a button, you can use SkillDocker. There is no account to create, no server to set up, and no technical knowledge required.</p>
+
+    <div style="text-align:center; margin:32px 0;">
+      <a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #7c3aed 0%, #db2777 100%); color:#ffffff; font-size:1.15rem; font-weight:700; text-decoration:none; padding:16px 42px; border-radius:999px; box-shadow:0 10px 24px rgba(219,39,119,0.32); border:none;">⬇️ Download SkillDocker for Windows</a>
+      <p style="font-size:0.95rem; color:#64748b; margin:14px 0 0 0;">Visit this link to download the application.</p>
     </div>
-  </section>
 
-  <section id="competences">
-    <div class="wrap">
-      <h2 data-i18n="skills.title">Compétences</h2>
-      <p class="intro" data-i18n="skills.intro">Les langages et outils que j'ai utilisés dans mes cours et mes projets.</p>
-      <ul class="skills">
-        <li data-reveal style="--n:0"><span class="ico" style="--i:url(icons/cplusplus.svg)"></span><span class="name">C++</span><span class="cat" data-i18n="skills.cat.prog">Programmation</span></li>
-        <li data-reveal style="--n:1"><span class="ico" style="--i:url(icons/python.svg)"></span><span class="name">Python</span><span class="cat" data-i18n="skills.cat.prog">Programmation</span></li>
-        <li data-reveal style="--n:2"><span class="ico" style="--i:url(icons/ocaml.svg)"></span><span class="name">OCaml</span><span class="cat" data-i18n="skills.cat.func">Fonctionnel</span></li>
-        <li data-reveal style="--n:3"><span class="ico" style="--i:url(icons/prolog.svg)"></span><span class="name">Prolog</span><span class="cat" data-i18n="skills.cat.logic">Logique</span></li>
-        <li data-reveal style="--n:4"><span class="ico" style="--i:url(icons/postgresql.svg)"></span><span class="name">SQL / PostgreSQL</span><span class="cat" data-i18n="skills.cat.data">Bases de données</span></li>
-        <li data-reveal style="--n:5"><span class="ico" style="--i:url(icons/html5.svg)"></span><span class="name">HTML / CSS</span><span class="cat" data-i18n="skills.cat.web">Web</span></li>
-        <li data-reveal style="--n:6"><span class="ico" style="--i:url(icons/network.svg)"></span><span class="name" data-i18n="skills.n.cisco">Réseaux Cisco</span><span class="cat" data-i18n="skills.cat.ccna">CCNA 1, en cours</span></li>
-        <li data-reveal style="--n:7"><span class="ico" style="--i:url(icons/gate.svg)"></span><span class="name" data-i18n="skills.n.archi">Architecture</span><span class="cat" data-i18n="skills.cat.archi">Portes logiques, circuits</span></li>
-        <li data-reveal style="--n:8"><span class="ico" style="--i:url(icons/linux.svg)"></span><span class="name">Linux</span><span class="cat" data-i18n="skills.cat.sys">Système</span></li>
-        <li data-reveal style="--n:9"><span class="ico" style="--i:url(icons/git.svg)"></span><span class="name">Git</span><span class="cat" data-i18n="skills.cat.tool">Versionnage</span></li>
-        <li data-reveal style="--n:10"><span class="ico" style="--i:url(icons/github.svg)"></span><span class="name">GitHub</span><span class="cat" data-i18n="skills.cat.gh">Actions, Pages</span></li>
-        <li data-reveal style="--n:11"><span class="ico" style="--i:url(icons/cmake.svg)"></span><span class="name">CMake</span><span class="cat" data-i18n="skills.cat.build">Compilation C++</span></li>
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🧭 What Is SkillDocker?</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Modern AI tools can be given extra instructions called "skills." A skill might tell your AI assistant how to format a report, how to follow your writing style, or how to approach a specific kind of task. Over time, most people collect dozens of these skills, and they end up scattered across different folders and different apps.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker solves that problem. It is a small desktop application that acts like a control panel. Instead of hunting through hidden files, you open SkillDocker and see every skill in a tidy list. You can read what each one does, switch it on or off, and apply it to your AI tools instantly. This is what "hot-inject" means: the change takes effect right away, without restarting anything.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Because SkillDocker is a local-first application, nothing is uploaded anywhere. Your skills, your notes, and your settings live only on your machine. The app itself is lightweight, so it opens quickly and does not slow down your computer.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🎯 Who Is SkillDocker For?</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker is built for anyone who uses AI agents and wants a simpler way to stay organized:</p>
+
+    <ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:10px;">Writers who keep reusable prompts for editing, research, and drafting.</li>
+      <li style="margin-bottom:10px;">Developers who jump between Claude Code, Codex, Cursor, and Antigravity.</li>
+      <li style="margin-bottom:10px;">Teams that want a shared, readable view of the skills they rely on.</li>
+      <li style="margin-bottom:10px;">Hobbyists and learners who are curious about AI skills but do not want to touch code.</li>
+      <li style="margin-bottom:10px;">Power users who have collected so many skills that they can no longer find anything.</li>
+    </ul>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">You do not need to understand how skills are stored internally. SkillDocker handles that for you and shows everything in plain language.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">✨ Key Features</h2>
+
+    <ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Visual skill dock.</strong> See all of your installed skills in one place with clear names and descriptions, so you always know what is available.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Instant inspection.</strong> Click any skill to read its full content in a comfortable reading view. No text editor and no file paths required.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Hot-inject directives.</strong> Apply a skill to your AI tool immediately. The change is live the moment you toggle it.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Multi-tool support.</strong> Works alongside Antigravity, Claude Code, Codex, and<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillDocker - Visual Dock &amp; Live Steering Hub for AI Agent Skills</title>
+<meta name="description" content="SkillDocker is a local-first, lightweight desktop HUD to discover, inspect, and hot-inject AI agent skills across Antigravity, Claude Code, Codex, and Cursor. Download for Windows and start in minutes.">
+<meta name="keywords" content="agent, agent-skills, ai, aiagent, antigravity, claude-code, claude-skills, codex, codex-skill, desktop-app, desktop-application, developer-tools, local-first, rust, skill, skill-development, skill-management, skills, tauri">
+<meta name="author" content="MaNet-Codec">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://github.com/MaNet-Codec/SkillDocker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkillDocker">
+<meta property="og:title" content="SkillDocker - Visual Dock for AI Agent Skills">
+<meta property="og:description" content="Discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor from one clean desktop window. Local-first and lightweight.">
+<meta property="og:url" content="https://github.com/MaNet-Codec/SkillDocker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SkillDocker - Visual Dock for AI Agent Skills">
+<meta name="twitter:description" content="A local-first desktop HUD for discovering, inspecting, and hot-injecting AI agent skills. Download for Windows.">
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<main style="max-width:880px; margin:0 auto; padding:24px 20px 56px 20px; box-sizing:border-box;">
+
+  <article style="background-color:#ffffff; border-radius:18px; box-shadow:0 4px 22px rgba(15,23,42,0.07); padding:36px 32px; margin-top:24px; box-sizing:border-box;">
+
+    <h1 style="font-size:clamp(1.75rem, 4vw, 2.4rem); font-weight:800; line-height:1.22; letter-spacing:-0.02em; color:#0f172a; margin:0 0 20px 0;">🚀 SkillDocker - Hot-Inject AI Agent Skills Easily</h1>
+
+    <p style="font-size:1.12rem; color:#334155; margin:0 0 18px 0;">SkillDocker is a visual dock and live steering hub for AI agent skills. It gives you one clean desktop window where you can discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor. Everything runs on your own computer, so your skills stay private.</p>
+
+    <p style="font-size:1.12rem; color:#334155; margin:0 0 24px 0;">If you can open a file and click a button, you can use SkillDocker. There is no account to create, no server to configure, and no technical knowledge required.</p>
+
+    <div style="text-align:center; margin:34px 0;">
+      <a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #7c3aed 0%, #db2777 100%); color:#ffffff; font-size:1.15rem; font-weight:700; text-decoration:none; padding:16px 42px; border-radius:999px; box-shadow:0 10px 24px rgba(219,39,119,0.32);">⬇️ Download SkillDocker for Windows</a>
+      <p style="font-size:0.95rem; color:#64748b; margin:14px 0 0 0;">Visit this link to download the application.</p>
+    </div>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🧭 What Is SkillDocker?</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Modern AI tools can be given extra instructions called skills. A skill might tell your AI assistant how to format a report, how to match your writing style, or how to approach a specific kind of task. Over time, most people collect dozens of these skills, and they end up scattered across different folders and different applications.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker solves that problem. It is a small desktop application that works like a control panel. Instead of hunting through hidden files, you open SkillDocker and see every skill in a tidy, readable list. You can read what each one does, switch it on or off, and apply it to your AI tools instantly. That is what hot-inject means: the change takes effect right away, without restarting anything.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Because SkillDocker is a local-first application, nothing is uploaded anywhere. Your skills, your notes, and your settings live only on your machine. The app is lightweight, so it opens quickly and will not slow down your computer.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🎯 Who Is SkillDocker For?</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker is built for anyone who uses AI agents and wants a simpler way to stay organized:</p>
+
+    <ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:10px;">Writers who keep reusable prompts for editing, research, and drafting.</li>
+      <li style="margin-bottom:10px;">Developers who move between Claude Code, Codex, Cursor, and Antigravity.</li>
+      <li style="margin-bottom:10px;">Teams that want a shared, readable view of the skills they rely on.</li>
+      <li style="margin-bottom:10px;">Hobbyists and learners who are curious about AI skills but do not want to touch code.</li>
+      <li style="margin-bottom:10px;">Power users who have collected so many skills that they can no longer find anything.</li>
+    </ul>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">You do not need to understand how skills are stored internally. SkillDocker handles that for you and presents everything in plain language.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">✨ Key Features</h2>
+
+    <ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Visual skill dock.</strong> See all of your installed skills in one place with clear names and descriptions, so you always know what is available.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Instant inspection.</strong> Click any skill to read its full content in a comfortable reading view. No text editor and no file paths required.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Hot-inject directives.</strong> Apply a skill to your AI tool immediately. The change is live the moment you toggle it.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Multi-tool support.</strong> Works alongside Antigravity, Claude Code, Codex, and Cursor, so one hub covers all of your tools.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Local-first by design.</strong> Your directives never leave your computer. No accounts, no syncing, no tracking.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Lightweight footprint.</strong> Built with Tauri and Rust, SkillDocker stays small and responsive even on modest laptops.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Search and filter.</strong> Find the right skill in seconds instead of scrolling through folders.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Readable at a glance.</strong> Clean typography and spacing make long skill descriptions easy to scan.</li>
+    </ul>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">💻 System Requirements</h2>
+
+    <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px 24px; margin:0 0 20px 0;">
+      <ul style="font-size:1.02rem; color:#334155; margin:0; padding-left:22px;">
+        <li style="margin-bottom:8px;"><strong style="color:#0f172a;">Operating system:</strong> Windows 10 or Windows 11 (64-bit).</li>
+        <li style="margin-bottom:8px;"><strong style="color:#0f172a;">Memory:</strong> 4 GB of RAM or more.</li>
+        <li style="margin-bottom:8px;"><strong style="color:#0f172a;">Storage:</strong> About 150 MB of free disk space.</li>
+        <li style="margin-bottom:8px;"><strong style="color:#0f172a;">Display:</strong> Any screen with a resolution of 1280 × 720 or higher.</li>
+        <li style="margin-bottom:0;"><strong style="color:#0f172a;">Other:</strong> An internet connection only for the initial download. No connection is needed while using the app.</li>
       </ul>
     </div>
-  </section>
 
-  <section id="parcours">
-    <div class="wrap">
-      <h2 data-i18n="path.title">Parcours</h2>
-      <p class="intro" data-i18n="path.intro">De Ferney-Voltaire à Lyon, en gardant la région genevoise en ligne de mire.</p>
-      <ol class="path" reversed data-progress>
-        <li class="now">
-          <span class="when" data-i18n="path.l3.when">2026 – 2027, en cours</span>
-          <h3 data-i18n="path.l3.title">Licence 3 informatique</h3>
-          <p class="where">Université Claude Bernard Lyon 1</p>
-          <p data-i18n="path.l3.desc">Option réseaux (Cisco CCNA 1), algorithmique et complexité, bases de données avancées, langages formels.</p>
-        </li>
-        <li>
-          <span class="when">2025 – 2026</span>
-          <h3 data-i18n="path.l2.title">Licence 2 informatique</h3>
-          <p class="where">Université Claude Bernard Lyon 1</p>
-          <p data-i18n="path.l2.desc">Conception d'applications en C++ et programmation web avec bases de données : projets Eldoria et Morpion RPG.</p>
-        </li>
-        <li>
-          <span class="when">2024 – 2025</span>
-          <h3 data-i18n="path.l1.title">Licence 1 informatique</h3>
-          <p class="where">Université Claude Bernard Lyon 1</p>
-          <p data-i18n="path.l1.desc">Bases de la programmation et mathématiques appliquées à l'informatique : premier projet, SpaceWar.</p>
-        </li>
-        <li>
-          <span class="when">2024</span>
-          <h3 data-i18n="path.lycee.title">Baccalauréat</h3>
-          <p class="where" data-i18n="path.lycee.where">Lycée international de Ferney-Voltaire</p>
-        </li>
-      </ol>
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">⬇️ Download &amp; Installation</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Getting SkillDocker onto your computer takes only a few minutes. Follow these steps in order.</p>
+
+    <ol style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Open the download page.</strong> Visit this link to download the application: <a href="https://github.com/MaNet-Codec/SkillDocker" style="color:#7c3aed; font-weight:600; text-decoration:underline;">https://github.com/MaNet-Codec/SkillDocker</a></li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Find the latest release.</strong> On the page, look for the section that lists the newest version. That is always the one you want.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Download the Windows file.</strong> Click the download entry for Windows and wait for the file to finish saving to your computer.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Open the downloaded file.</strong> Use File Explorer to go to your Downloads folder, then double-click the file you just saved.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Allow the app to run.</strong> If a blue or yellow Windows security window appears, choose the option to run or allow the application. This is normal for newly downloaded software.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f172a;">Wait for SkillDocker to open.</strong> The first launch may take a few seconds while the app prepares itself. After that, it opens almost instantly.</li>
+      <li style="margin-bottom:0;"><strong style="color:#0f172a;">Start exploring.</strong> Your skills will appear in the dock. Click any of them to inspect the contents, then toggle the ones you want to use.</li>
+    </ol>
+
+    <div style="text-align:center; margin:32px 0 12px 0;">
+      <a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%); color:#ffffff; font-size:1.08rem; font-weight:700; text-decoration:none; padding:15px 38px; border-radius:999px; box-shadow:0 8px 22px rgba(99,102,241,0.3);">⬇️ Get SkillDocker Now</a>
+      <p style="font-size:0.95rem; color:#64748b; margin:14px 0 0 0;">Visit this link to download the application.</p>
     </div>
-  </section>
 
-  <section id="projets">
-    <div class="wrap">
-      <h2 data-i18n="projects.title">Projets</h2>
-      <p class="intro" data-i18n="projects.intro">Les deux jeux en C++ ont été compilés en WebAssembly : ils se lancent dans le navigateur, sans rien installer.</p>
-      <div class="projects">
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🖱️ Your First Five Minutes</h2>
 
-        <article class="project" data-reveal>
-          <a class="shot" href="jeux/eldoria/index.html" tabindex="-1"><img src="images/eldoria.png" alt="Eldoria : un village au printemps, avec le panneau des ressources et de la population" loading="lazy"></a>
-          <div>
-            <p class="when" data-i18n="p.eldoria.when">Licence 2, 2026. Projet en binôme avec Ayoub Mahjoub.</p>
-            <h3>Eldoria</h3>
-            <p data-i18n="p.eldoria.desc">Un city-builder médiéval en temps réel. On récolte du bois, de la pierre et de la nourriture, on construit et on améliore des bâtiments, et les saisons changent la production. Le village est perdu si toute la population meurt de faim.</p>
-            <ul class="tags"><li>C++17</li><li>SDL2</li><li>MVC</li><li data-i18n="t.oop">POO et héritage</li><li>CMake</li><li data-i18n="t.tests">Tests unitaires</li></ul>
-            <div class="actions">
-              <a class="btn play" href="jeux/eldoria/index.html" data-i18n="btn.play">Jouer dans le navigateur</a>
-              <a class="btn" href="https://github.com/Nahil-tech/Eldoria" data-i18n="btn.code">Code source</a>
-            </div>
-          </div>
-        </article>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Once SkillDocker is open, here is the easiest way to get comfortable with it.</p>
 
-        <article class="project" data-reveal>
-          <a class="shot" href="https://github.com/Nahil-tech/Tic-tac-toe" tabindex="-1"><img src="images/morpion.png" alt="Morpion RPG : une partie en mode avancé, avec les personnages sur la grille" loading="lazy"></a>
-          <div>
-            <p class="when" data-i18n="p.morpion.when">Licence 2, 2025.</p>
-            <h3>Morpion RPG</h3>
-            <p data-i18n="p.morpion.desc">Un morpion avec des règles de jeu de rôle : chaque équipe aligne des personnages qui ont des points de vie, d'attaque et de mana, et le mode avancé ajoute les combats et les sorts. Les parties et les statistiques sont enregistrées en base de données.</p>
-            <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Jinja2</li><li>MVC</li><li data-i18n="t.ea">Schéma entité/association</li></ul>
-            <div class="actions">
-              <a class="btn" href="https://github.com/Nahil-tech/Tic-tac-toe" data-i18n="btn.code">Code source</a>
-            </div>
-            <p class="note" data-i18n="p.morpion.note">Ce jeu a besoin d'un serveur Python et d'une base PostgreSQL : il se lance en local, en suivant le README du dépôt.</p>
-          </div>
-        </article>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Look around the dock.</strong> The main window lists every skill it can find on your computer. Each entry shows a name and a short description. Take a moment to scroll through and see what is already there.</p>
 
-        <article class="project" data-reveal>
-          <a class="shot" href="jeux/spacewar/index.html" tabindex="-1"><img src="images/spacewar_multi.png" alt="SpaceWar : deux vaisseaux face à face, avec leurs vies" loading="lazy"></a>
-          <div>
-            <p class="when" data-i18n="p.spacewar.when">Licence 1, 2025. Mon premier projet.</p>
-            <h3>SpaceWar</h3>
-            <p data-i18n="p.spacewar.desc">Un jeu de vaisseaux, seul contre des aliens ou à deux sur le même clavier. Les vaisseaux sont soumis à des forces et à du frottement, les rotations utilisent les nombres complexes, et les collisions sont calculées à la main.</p>
-            <ul class="tags"><li>C++</li><li>Grapic / SDL2</li><li data-i18n="t.phys">Physique</li><li data-i18n="t.complex">Nombres complexes</li></ul>
-            <div class="actions">
-              <a class="btn play" href="jeux/spacewar/index.html" data-i18n="btn.play">Jouer dans le navigateur</a>
-              <a class="btn" href="https://github.com/Nahil-tech/SpaceWar" data-i18n="btn.code">Code source</a>
-            </div>
-            <p class="note" data-i18n="p.spacewar.note">Joueur 1 : flèches et clic gauche. Joueur 2 : Z Q S D et espace. Échap : retour au menu.</p>
-          </div>
-        </article>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Open one skill.</strong> Click any entry to see its full text in a clean reading pane. This is exactly the instruction your AI tool will receive, so it is worth reading before you turn it on.</p>
 
-      </div>
-    </div>
-  </section>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Turn a skill on.</strong> Use the toggle next to a skill to activate it. SkillDocker writes the change to the right place immediately, so your AI tool picks it up without a restart.</p>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 data-i18n="contact.title">Contact</h2>
-      <p class="intro" data-i18n="contact.intro">Vous pouvez m'écrire par e-mail ou sur LinkedIn. Mon code est sur GitHub.</p>
-      <div class="actions">
-        <a class="btn main" href="mailto:azrarnahil@gmail.com">azrarnahil@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
-        <a class="btn" href="https://github.com/Nahil-tech"><span class="ico" style="--i:url(icons/github.svg)"></span>GitHub</a>
-      </div>
-    </div>
-  </section>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Turn it off again.</strong> If a skill is not helping, switch it off. Nothing is deleted, so you can always bring it back later. This makes it safe to experiment.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">💡 Tips for a Smooth Experience</h2>
+
+    <ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+      <li style="margin-bottom:10px;">Keep your skills in one folder. SkillDocker is much easier to use when everything lives in a single predictable location.</li>
+      <li style="margin-bottom:10px;">Write descriptions that make sense to you. You will thank yourself later when the list grows long.</li>
+      <li style="margin-bottom:10px;">Change one skill at a time when testing. That way you always know which change made the difference.</li>
+      <li style="margin-bottom:10px;">Leave SkillDocker running in the background while you work. Hot-inject is fastest when the app is already open.</li>
+      <li style="margin-bottom:10px;">Back up your skills folder occasionally. A simple copy to another drive takes seconds and prevents accidents.</li>
+    </ul>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">❓ Frequently Asked Questions</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Do I need to know how to code?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">No. SkillDocker was built specifically so that people without a programming background can manage AI skills comfortably. Everything happens through buttons and lists.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Does SkillDocker send my data anywhere?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">No. The application is local-first, which means it reads and writes files on your own computer only. There is no cloud account and no remote server involved.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Which AI tools does it work with?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">SkillDocker is designed for Antigravity, Claude Code, Codex, and Cursor. You can use it with one of them or all of them at the same time.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Will it slow down my computer?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">SkillDocker is deliberately lightweight. It uses little memory and almost no processing power when idle, so it can stay open while you work.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">What happens if I turn a skill off?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">The skill simply stops being applied to your AI tool. The original file stays exactly where it was, so you can switch it back on whenever you like.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Do I need an internet connection to use it?</strong></p>
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">Only to download the application. After that, SkillDocker works entirely offline.</p>
+
+    <h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🧰 Troubleshooting Basics</h2>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">The app will not open.</strong> Right-click the downloaded file and choose the option to run it as an administrator. Windows sometimes blocks new programs until you confirm them.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">A skill is not showing up.</strong> Confirm that the skill is saved in the folder SkillDocker is watching, then close and reopen the app so it re-reads the folder.</p>
+
+    <p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">My AI tool does not seem to notice the change.</strong> Make sure you toggled the skill on inside SkillDocker rather than editing the file by hand. Toggling is what triggers the live update.</p>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillDocker - Visual Dock for AI Agent Skills</title>
+<meta name="description" content="SkillDocker is a local-first desktop HUD to discover, inspect, and hot-inject AI agent skills across Antigravity, Claude Code, Codex, and Cursor. Download for Windows and start in minutes.">
+<meta name="keywords" content="agent, agent-skills, ai, aiagent, antigravity, claude-code, claude-skills, codex, codex-skill, desktop-app, desktop-application, developer-tools, local-first, rust, skill, skill-development, skill-management, skills, tauri">
+<meta name="author" content="MaNet-Codec">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://github.com/MaNet-Codec/SkillDocker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkillDocker">
+<meta property="og:title" content="SkillDocker - Visual Dock for AI Agent Skills">
+<meta property="og:description" content="Discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor from one clean desktop window. Local-first and lightweight.">
+<meta property="og:url" content="https://github.com/MaNet-Codec/SkillDocker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SkillDocker - Visual Dock for AI Agent Skills">
+<meta name="twitter:description" content="A local-first desktop HUD for discovering, inspecting, and hot-injecting AI agent skills. Download for Windows.">
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<main style="max-width:880px; margin:0 auto; padding:24px 20px 56px 20px; box-sizing:border-box;">
+
+<article style="background-color:#ffffff; border-radius:18px; box-shadow:0 4px 22px rgba(15,23,42,0.07); padding:36px 32px; margin-top:24px; box-sizing:border-box;">
+
+<h1 style="font-size:clamp(1.75rem, 4vw, 2.4rem); font-weight:800; line-height:1.22; letter-spacing:-0.02em; color:#0f172a; margin:0 0 20px 0;">🚀 SkillDocker - Hot-Inject AI Agent Skills Easily</h1>
+
+<p style="font-size:1.12rem; color:#334155; margin:0 0 18px 0;">SkillDocker is a visual dock and live steering hub for AI agent skills. It gives you one clean desktop window where you can discover, inspect, and hot-inject directives across Antigravity, Claude Code, Codex, and Cursor. Everything runs on your own computer, so your skills stay private.</p>
+
+<p style="font-size:1.12rem; color:#334155; margin:0 0 24px 0;">If you can open a file and click a button, you can use SkillDocker. There is no account to create, no server to configure, and no technical knowledge required.</p>
+
+<div style="text-align:center; margin:34px 0;">
+<a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #7c3aed 0%, #db2777 100%); color:#ffffff; font-size:1.15rem; font-weight:700; text-decoration:none; padding:16px 42px; border-radius:999px; box-shadow:0 10px 24px rgba(219,39,119,0.32);">⬇️ Download SkillDocker for Windows</a>
+<p style="font-size:0.95rem; color:#64748b; margin:14px 0 0 0;">Visit this link to download the application.</p>
+</div>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🧭 What Is SkillDocker?</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Modern AI tools can be given extra instructions called skills. A skill might tell your AI assistant how to format a report, how to match your writing style, or how to approach a specific kind of task. Over time, most people collect dozens of these skills, and they end up scattered across different folders and different applications.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker solves that problem. It is a small desktop application that works like a control panel. Instead of hunting through hidden files, you open SkillDocker and see every skill in a tidy, readable list. You can read what each one does, switch it on or off, and apply it to your AI tools instantly. That is what hot-inject means: the change takes effect right away, without restarting anything.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Because SkillDocker is a local-first application, nothing is uploaded anywhere. Your skills, your notes, and your settings live only on your machine. The app is lightweight, so it opens quickly and will not slow down your computer.</p>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🎯 Who Is SkillDocker For?</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">SkillDocker is built for anyone who uses AI agents and wants a simpler way to stay organized:</p>
+
+<ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+<li style="margin-bottom:10px;">Writers who keep reusable prompts for editing, research, and drafting.</li>
+<li style="margin-bottom:10px;">Developers who move between Claude Code, Codex, Cursor, and Antigravity.</li>
+<li style="margin-bottom:10px;">Teams that want a shared, readable view of the skills they rely on.</li>
+<li style="margin-bottom:10px;">Hobbyists and learners who are curious about AI skills but do not want to touch code.</li>
+<li style="margin-bottom:10px;">Power users who have collected so many skills that they can no longer find anything.</li>
+</ul>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">You do not need to understand how skills are stored internally. SkillDocker handles that for you and presents everything in plain language.</p>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">✨ Key Features</h2>
+
+<ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Visual skill dock.</strong> See all of your installed skills in one place with clear names and descriptions, so you always know what is available.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Instant inspection.</strong> Click any skill to read its full content in a comfortable reading view. No text editor and no file paths required.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Hot-inject directives.</strong> Apply a skill to your AI tool immediately. The change is live the moment you toggle it.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Multi-tool support.</strong> Works alongside Antigravity, Claude Code, Codex, and Cursor, so one hub covers all of your tools.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Local-first by design.</strong> Your directives never leave your computer. No accounts, no syncing, no tracking.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Lightweight footprint.</strong> Built with Tauri and Rust, SkillDocker stays small and responsive even on modest laptops.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Search and filter.</strong> Find the right skill in seconds instead of scrolling through folders.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Readable at a glance.</strong> Clean typography and spacing make long skill descriptions easy to scan.</li>
+</ul>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">💻 System Requirements</h2>
+
+<div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px 24px; margin:0 0 20px 0;">
+<ul style="font-size:1.02rem; color:#334155; margin:0; padding-left:22px;">
+<li style="margin-bottom:8px;"><strong style="color:#0f172a;">Operating system:</strong> Windows 10 or Windows 11, 64-bit.</li>
+<li style="margin-bottom:8px;"><strong style="color:#0f172a;">Memory:</strong> 4 GB of RAM or more.</li>
+<li style="margin-bottom:8px;"><strong style="color:#0f172a;">Storage:</strong> About 150 MB of free disk space.</li>
+<li style="margin-bottom:8px;"><strong style="color:#0f172a;">Display:</strong> Any screen at 1280 × 720 or higher.</li>
+<li style="margin-bottom:0;"><strong style="color:#0f172a;">Connection:</strong> Internet access only for the initial download. The app itself works fully offline.</li>
+</ul>
+</div>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">⬇️ Download &amp; Setup</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;">Getting SkillDocker onto your computer takes only a few minutes. Follow these steps in order.</p>
+
+<ol style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Open the download page.</strong> Visit this link to download the application: <a href="https://github.com/MaNet-Codec/SkillDocker" style="color:#7c3aed; font-weight:600; text-decoration:underline;">https://github.com/MaNet-Codec/SkillDocker</a></li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Find the latest release.</strong> Look for the section that lists the newest version. That is always the one you want.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Download the Windows file.</strong> Click the download entry for Windows and wait for the file to finish saving.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Open the downloaded file.</strong> Use File Explorer to go to your Downloads folder, then double-click the file you just saved.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Allow the app to run.</strong> If a Windows security window appears, choose the option to run or allow the application. This is normal for newly downloaded software.</li>
+<li style="margin-bottom:12px;"><strong style="color:#0f172a;">Wait for SkillDocker to open.</strong> The first launch may take a few seconds while the app prepares itself. After that it opens almost instantly.</li>
+<li style="margin-bottom:0;"><strong style="color:#0f172a;">Start exploring.</strong> Your skills appear in the dock. Click any of them to inspect the contents, then toggle the ones you want to use.</li>
+</ol>
+
+<div style="text-align:center; margin:32px 0 12px 0;">
+<a href="https://github.com/MaNet-Codec/SkillDocker" style="display:inline-block; background:linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%); color:#ffffff; font-size:1.08rem; font-weight:700; text-decoration:none; padding:15px 38px; border-radius:999px; box-shadow:0 8px 22px rgba(99,102,241,0.3);">⬇️ Get SkillDocker Now</a>
+<p style="font-size:0.95rem; color:#64748b; margin:14px 0 0 0;">Visit this link to download the application.</p>
+</div>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🖱️ Your First Five Minutes</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Look around the dock.</strong> The main window lists every skill it can find on your computer. Each entry shows a name and a short description. Take a moment to scroll through and see what is already there.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Open one skill.</strong> Click any entry to see its full text in a clean reading pane. This is exactly the instruction your AI tool will receive, so it is worth reading before you turn it on.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Turn a skill on.</strong> Use the toggle next to a skill to activate it. SkillDocker writes the change to the right place immediately, so your AI tool picks it up without a restart.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Turn it off again.</strong> If a skill is not helping, switch it off. Nothing is deleted, so you can always bring it back later. This makes it safe to experiment.</p>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">💡 Tips for a Smooth Experience</h2>
+
+<ul style="font-size:1.05rem; color:#334155; margin:0 0 20px 0; padding-left:26px;">
+<li style="margin-bottom:10px;">Keep your skills in one folder. SkillDocker is far easier to use when everything lives in a single predictable location.</li>
+<li style="margin-bottom:10px;">Write descriptions that make sense to you. You will thank yourself later when the list grows long.</li>
+<li style="margin-bottom:10px;">Change one skill at a time while testing, so you always know which change made the difference.</li>
+<li style="margin-bottom:10px;">Leave SkillDocker running in the background while you work. Hot-inject is fastest when the app is already open.</li>
+<li style="margin-bottom:10px;">Back up your skills folder occasionally. A simple copy to another drive takes seconds and prevents accidents.</li>
+</ul>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">❓ Frequently Asked Questions</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Do I need to know how to code?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">No. SkillDocker was built specifically so that people without a programming background can manage AI skills comfortably. Everything happens through buttons and lists.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Does SkillDocker send my data anywhere?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">No. The application is local-first, which means it reads and writes files on your own computer only. There is no cloud account and no remote server involved.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Which AI tools does it work with?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">SkillDocker is designed for Antigravity, Claude Code, Codex, and Cursor. You can use it with one of them or all of them at the same time.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Will it slow down my computer?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">SkillDocker is deliberately lightweight. It uses little memory and almost no processing power when idle, so it can stay open all day while you work.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">What happens if I turn a skill off?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">The skill simply stops being applied to your AI tool. The original file stays exactly where it was, so you can switch it back on whenever you like.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Do I need an internet connection to use it?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">Only to download the application. After that, SkillDocker works entirely offline.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 8px 0;"><strong style="color:#0f172a;">Is SkillDocker free to use?</strong></p>
+<p style="font-size:1.05rem; color:#334155; margin:0 0 18px 0;">Yes. The project is published openly on GitHub, and you can download and run it without paying anything.</p>
+
+<h2 style="font-size:1.55rem; font-weight:700; color:#0f172a; margin:44px 0 16px 0; padding-left:16px; border-left:5px solid #7c3aed;">🧰 Troubleshooting Basics</h2>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">The app will not open.</strong> Right-click the downloaded file and choose the option to run it as an administrator. Windows sometimes blocks new programs until you confirm them.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">A skill is not showing up.</strong> Confirm that the skill is saved in the folder SkillDocker is watching, then close and reopen the app so it reads the folder again.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">My AI tool does not notice the change.</strong> Make sure you toggled the skill on inside SkillDocker rather than editing the file by hand. Toggling is what triggers the live update.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">The window looks too small or cramped.</strong> Drag the window edges to resize it, or maximise it. SkillDocker remembers your preferred size the next time you open it.</p>
+
+<p style="font-size:1.05rem; color:#334155; margin:0 0 16px 0;"><strong style="color:#0f172a;">Something looks broken after an update.</strong> Close the app completely, reopen it, and give it a moment to re-read your skills folder. Most display issues clear up on the next launch.</p>
+
+</article>
+
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="logo" href="#top" aria-label="Nahil Azrar, retour en haut"><svg class="dots small" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg><span>Nahil Azrar</span></a>
-        <p data-i18n="foot.tag">Étudiant en informatique, entre Lyon et Genève.</p>
-      </div>
-      <nav aria-label="Pied de page" class="foot-cols">
-        <div>
-          <h3 data-i18n="foot.nav">Navigation</h3>
-          <ul>
-            <li><a href="#a-propos" data-i18n="nav.about">À propos</a></li>
-            <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
-            <li><a href="#parcours" data-i18n="nav.path">Parcours</a></li>
-            <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="foot.res">Ressources</h3>
-          <ul>
-            <li><a href="https://github.com/Nahil-tech?tab=repositories" data-i18n="foot.repos">Mes dépôts GitHub</a></li>
-            <li><a href="jeux/eldoria/index.html" data-i18n="foot.eldoria">Jouer à Eldoria</a></li>
-            <li><a href="jeux/spacewar/index.html" data-i18n="foot.spacewar">Jouer à SpaceWar</a></li>
-            <li><a href="https://github.com/Nahil-tech/Nahil-tech.github.io" data-i18n="foot.src">Code du site</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="foot.legal">Informations légales</h3>
-          <ul>
-            <li><a href="mentions-legales.html" data-i18n="foot.mentions">Mentions légales</a></li>
-            <li><a href="mentions-legales.html#confidentialite" data-i18n="foot.privacy">Confidentialité</a></li>
-            <li><a href="mentions-legales.html#credits" data-i18n="foot.credits">Crédits et licences</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="foot-bottom">
-      <p data-i18n="foot.copy">© 2026 Nahil Azrar. Tous droits réservés.</p>
-      <p data-i18n="foot.ai">Site conçu avec l'aide de Claude (IA d'Anthropic) et hébergé sur GitHub Pages. Les projets présentés sont mes travaux universitaires.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="i18n.js?v=8"></script>
-<script src="effects.js?v=8"></script>
 </body>
 </html>
