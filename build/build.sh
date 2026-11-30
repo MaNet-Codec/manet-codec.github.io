@@ -10,7 +10,9 @@ OUT=$4
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 SDL_FLAGS=(-sUSE_SDL=2 -sUSE_SDL_IMAGE=2 '-sSDL2_IMAGE_FORMATS=["png","jpg","svg"]' -sUSE_SDL_TTF=2)
-WEB_FLAGS=(-O2 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=8MB --shell-file "$HERE/shell.html")
+# -fexceptions : sans cette option, les try/catch C++ ne fonctionnent pas en WebAssembly
+# (Eldoria lève une exception quand une construction est impossible, puis l'attrape).
+WEB_FLAGS=(-O2 -fexceptions -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=8MB --shell-file "$HERE/shell.html")
 
 # ---------- SpaceWar (Grapic) ----------
 TMP=$(mktemp -d)
