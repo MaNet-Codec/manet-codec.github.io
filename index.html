@@ -3,73 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nahil Azrar — Projets</title>
-<meta name="description" content="Projets de Nahil Azrar, étudiant en licence informatique à l'Université Claude Bernard Lyon 1 : jeux en C++ jouables en ligne et application web Python/PostgreSQL.">
+<title>Nahil Azrar — Étudiant en informatique</title>
+<meta name="description" content="Portfolio de Nahil Azrar, étudiant en licence informatique à l'Université Claude Bernard Lyon 1 : compétences, parcours et projets jouables dans le navigateur.">
+<meta name="theme-color" content="#0e1828">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <h1>Nahil Azrar</h1>
-    <p class="role">Étudiant en licence informatique — Université Claude Bernard Lyon 1</p>
-    <p>Voici mes projets universitaires. Les deux jeux en C++ ont été compilés en WebAssembly : vous pouvez y jouer directement dans votre navigateur.</p>
-    <div class="links">
-      <a class="btn" href="https://github.com/Nahil-tech">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top">Nahil Azrar</a>
+    <ul>
+      <li><a href="#a-propos" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="#parcours" data-i18n="nav.path">Parcours</a></li>
+      <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <h2 class="section">Projets</h2>
-  <section class="projects">
-
-    <article class="project">
-      <img src="images/eldoria.png" alt="Capture d'écran d'Eldoria : un village au printemps avec le panneau de statistiques">
-      <div class="body">
-        <p class="meta">L2 · 2026 · projet en binôme avec Ayoub Mahjoub</p>
-        <h3>Eldoria</h3>
-        <p>City-builder médiéval en temps réel : gestion du bois, de la pierre et de la nourriture, construction et amélioration de bâtiments, population et cycle des saisons qui influence la production.</p>
-        <ul class="tags"><li>C++17</li><li>SDL2</li><li>Architecture MVC</li><li>POO</li><li>CMake</li><li>Tests unitaires</li></ul>
-        <div class="links">
-          <a class="btn primary" href="jeux/eldoria/index.html">▶ Jouer</a>
-          <a class="btn" href="https://github.com/Nahil-tech/Eldoria">Code source</a>
-        </div>
-        <p class="note">Se joue à la souris : choisissez un bâtiment à droite puis cliquez sur la carte. Échap annule la sélection.</p>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Nahil<br>Azrar</h1>
+      <p class="lead" data-i18n="hero.lead">Étudiant en troisième année de licence informatique à Lyon 1, tourné vers les réseaux, le cloud et la cybersécurité.</p>
+      <div class="actions">
+        <a class="btn main" href="#projets" data-i18n="hero.cta">Voir mes projets</a>
+        <a class="btn" href="https://github.com/Nahil-tech"><span class="ico" style="--i:url(icons/github.svg)"></span>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
       </div>
-    </article>
+    </div>
+    <div class="portrait">
+      <span class="initials" aria-hidden="true">NA</span>
+      <!-- <img src="images/portrait.jpg" alt="Portrait de Nahil Azrar"> -->
+    </div>
+  </div>
 
-    <article class="project">
-      <img src="images/morpion.png" alt="Capture d'écran du Morpion RPG : une partie en mode avancé">
-      <div class="body">
-        <p class="meta">L2 · 2025</p>
-        <h3>Morpion RPG</h3>
-        <p>Morpion revisité avec des mécaniques de jeu de rôle : équipes de personnages avec des statistiques, mode avancé avec combats et sorts, statistiques des parties. Base de données conçue à partir d'un schéma entité/association.</p>
-        <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>Jinja2</li><li>MVC</li></ul>
-        <div class="links">
-          <a class="btn" href="https://github.com/Nahil-tech/Tic-tac-toe">Code source</a>
-        </div>
-        <p class="note">Application web avec serveur Python et base PostgreSQL : à lancer en local (instructions dans le dépôt).</p>
-      </div>
-    </article>
+  <div class="wrap route" aria-hidden="true">
+    <svg viewBox="0 0 1120 90" preserveAspectRatio="xMidYMid meet">
+      <path id="cable" class="cable" d="M 20 40 H 1100"/>
+      <circle class="packet" r="5">
+        <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#cable"/></animateMotion>
+      </circle>
+      <circle class="node" cx="20" cy="40" r="9"/>
+      <circle class="node" cx="870" cy="40" r="9"/>
+      <circle class="node" cx="1100" cy="40" r="9"/>
+      <text class="city" x="20" y="16" text-anchor="start">Lyon</text>
+      <text x="20" y="74" text-anchor="start" data-i18n="route.lyon">Université Claude Bernard Lyon 1</text>
+      <text class="city" x="870" y="16" text-anchor="middle">Gex</text>
+      <text x="870" y="74" text-anchor="middle" data-i18n="route.gex">Chez moi</text>
+      <text class="city" x="1100" y="16" text-anchor="end">Genève</text>
+      <text x="1100" y="74" text-anchor="end" data-i18n="route.geneve">Où je veux travailler</text>
+    </svg>
+  </div>
+</header>
 
-    <article class="project">
-      <img src="images/spacewar_multi.png" alt="Capture d'écran de SpaceWar : deux vaisseaux s'affrontent">
-      <div class="body">
-        <p class="meta">L1 · 2025 · premier projet de programmation</p>
-        <h3>SpaceWar</h3>
-        <p>Jeu de vaisseaux spatiaux en solo ou à deux joueurs : lasers, aliens, bonus, score et vies. Déplacements par forces et frottement, rotations avec les nombres complexes, interpolation et collisions.</p>
-        <ul class="tags"><li>C++</li><li>Grapic / SDL2</li><li>Physique</li><li>Nombres complexes</li></ul>
-        <div class="links">
-          <a class="btn primary" href="jeux/spacewar/index.html">▶ Jouer</a>
-          <a class="btn" href="https://github.com/Nahil-tech/SpaceWar">Code source</a>
-        </div>
-        <p class="note">Joueur 1 : flèches + clic gauche · Joueur 2 : Z Q S D + espace · Échap : menu.</p>
-      </div>
-    </article>
-
+<main>
+  <section class="about" id="a-propos">
+    <div class="wrap">
+      <h2 data-i18n="about.title">À propos</h2>
+      <p data-i18n="about.p1">J'ai grandi dans le Pays de Gex, à la frontière suisse, et j'ai fait ma scolarité au lycée international de Ferney-Voltaire. Je suis aujourd'hui en troisième année de licence informatique à l'Université Claude Bernard Lyon 1, où j'ai choisi l'option réseaux.</p>
+      <p data-i18n="about.p2">J'apprends en construisant : mes projets universitaires vont d'un jeu de vaisseaux en C++ à un city-builder en SDL2, en passant par une application web avec base de données. Deux d'entre eux se jouent directement sur cette page.</p>
+    </div>
   </section>
-</div>
+
+  <section id="competences">
+    <div class="wrap">
+      <h2 data-i18n="skills.title">Compétences</h2>
+      <p class="intro" data-i18n="skills.intro">Les langages et outils que j'ai utilisés dans mes cours et mes projets.</p>
+      <div class="skills">
+        <div>
+          <h3 data-i18n="skills.prog">Programmation</h3>
+          <ul>
+            <li><span class="ico" style="--i:url(icons/cplusplus.svg)"></span><div>C++<small data-i18n="skills.cpp">POO, SDL2, CMake</small></div></li>
+            <li><span class="ico" style="--i:url(icons/python.svg)"></span><div>Python<small data-i18n="skills.python">Application web en MVC</small></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="skills.data">Données et web</h3>
+          <ul>
+            <li><span class="ico" style="--i:url(icons/postgresql.svg)"></span><div>SQL / PostgreSQL<small data-i18n="skills.sql">Modélisation entité/association</small></div></li>
+            <li><span class="ico" style="--i:url(icons/html5.svg)"></span><div>HTML / CSS</div></li>
+            <li><span class="ico" style="--i:url(icons/jinja.svg)"></span><div>Jinja2</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="skills.net">Réseaux et systèmes</h3>
+          <ul>
+            <li><span class="dot"></span><div><span data-i18n="skills.cisco">Réseaux Cisco</span><small data-i18n="skills.ccna">CCNA 1, en cours</small></div></li>
+            <li><span class="dot"></span><div>TCP/IP, OSI</div></li>
+            <li><span class="ico" style="--i:url(icons/linux.svg)"></span><div>Linux</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="skills.tools">Outils</h3>
+          <ul>
+            <li><span class="ico" style="--i:url(icons/git.svg)"></span><div>Git</div></li>
+            <li><span class="ico" style="--i:url(icons/github.svg)"></span><div>GitHub<small>Actions, Pages</small></div></li>
+            <li><span class="ico" style="--i:url(icons/cmake.svg)"></span><div>CMake</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <h2 data-i18n="path.title">Parcours</h2>
+      <p class="intro" data-i18n="path.intro">De Ferney-Voltaire à Lyon, en gardant la région genevoise en ligne de mire.</p>
+      <ol class="path" reversed>
+        <li class="now">
+          <span class="when" data-i18n="path.l3.when">2026 – 2027, en cours</span>
+          <h3 data-i18n="path.l3.title">Licence 3 informatique</h3>
+          <p class="where">Université Claude Bernard Lyon 1</p>
+          <p data-i18n="path.l3.desc">Option réseaux (Cisco CCNA 1), algorithmique et complexité, bases de données avancées, langages formels.</p>
+        </li>
+        <li>
+          <span class="when">2025 – 2026</span>
+          <h3 data-i18n="path.l2.title">Licence 2 informatique</h3>
+          <p class="where">Université Claude Bernard Lyon 1</p>
+          <p data-i18n="path.l2.desc">Conception d'applications en C++ et programmation web avec bases de données : projets Eldoria et Morpion RPG.</p>
+        </li>
+        <li>
+          <span class="when">2024 – 2025</span>
+          <h3 data-i18n="path.l1.title">Licence 1 informatique</h3>
+          <p class="where">Université Claude Bernard Lyon 1</p>
+          <p data-i18n="path.l1.desc">Bases de la programmation et mathématiques appliquées à l'informatique : premier projet, SpaceWar.</p>
+        </li>
+        <li>
+          <span class="when" data-i18n="path.lycee.when">Jusqu'en 2024</span>
+          <h3 data-i18n="path.lycee.title">Baccalauréat</h3>
+          <p class="where" data-i18n="path.lycee.where">Lycée international de Ferney-Voltaire</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <h2 data-i18n="projects.title">Projets</h2>
+      <p class="intro" data-i18n="projects.intro">Les deux jeux en C++ ont été compilés en WebAssembly : ils se lancent dans le navigateur, sans rien installer.</p>
+      <div class="projects">
+
+        <article class="project">
+          <a class="shot" href="jeux/eldoria/index.html" tabindex="-1"><img src="images/eldoria.png" alt="Eldoria : un village au printemps, avec le panneau des ressources et de la population" loading="lazy"></a>
+          <div>
+            <p class="when" data-i18n="p.eldoria.when">Licence 2, 2026. Projet en binôme avec Ayoub Mahjoub.</p>
+            <h3>Eldoria</h3>
+            <p data-i18n="p.eldoria.desc">Un city-builder médiéval en temps réel. On récolte du bois, de la pierre et de la nourriture, on construit et on améliore des bâtiments, et les saisons changent la production. Le village est perdu si toute la population meurt de faim.</p>
+            <ul class="tags"><li>C++17</li><li>SDL2</li><li>MVC</li><li data-i18n="t.oop">POO et héritage</li><li>CMake</li><li data-i18n="t.tests">Tests unitaires</li></ul>
+            <div class="actions">
+              <a class="btn play" href="jeux/eldoria/index.html" data-i18n="btn.play">Jouer dans le navigateur</a>
+              <a class="btn" href="https://github.com/Nahil-tech/Eldoria" data-i18n="btn.code">Code source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="shot" href="https://github.com/Nahil-tech/Tic-tac-toe" tabindex="-1"><img src="images/morpion.png" alt="Morpion RPG : une partie en mode avancé, avec les personnages sur la grille" loading="lazy"></a>
+          <div>
+            <p class="when" data-i18n="p.morpion.when">Licence 2, 2025.</p>
+            <h3>Morpion RPG</h3>
+            <p data-i18n="p.morpion.desc">Un morpion avec des règles de jeu de rôle : chaque équipe aligne des personnages qui ont des points de vie, d'attaque et de mana, et le mode avancé ajoute les combats et les sorts. Les parties et les statistiques sont enregistrées en base de données.</p>
+            <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Jinja2</li><li>MVC</li><li data-i18n="t.ea">Schéma entité/association</li></ul>
+            <div class="actions">
+              <a class="btn" href="https://github.com/Nahil-tech/Tic-tac-toe" data-i18n="btn.code">Code source</a>
+            </div>
+            <p class="note" data-i18n="p.morpion.note">Ce jeu a besoin d'un serveur Python et d'une base PostgreSQL : il se lance en local, en suivant le README du dépôt.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="shot" href="jeux/spacewar/index.html" tabindex="-1"><img src="images/spacewar_multi.png" alt="SpaceWar : deux vaisseaux face à face, avec leurs vies" loading="lazy"></a>
+          <div>
+            <p class="when" data-i18n="p.spacewar.when">Licence 1, 2025. Mon premier projet.</p>
+            <h3>SpaceWar</h3>
+            <p data-i18n="p.spacewar.desc">Un jeu de vaisseaux, seul contre des aliens ou à deux sur le même clavier. Les vaisseaux sont soumis à des forces et à du frottement, les rotations utilisent les nombres complexes, et les collisions sont calculées à la main.</p>
+            <ul class="tags"><li>C++</li><li>Grapic / SDL2</li><li data-i18n="t.phys">Physique</li><li data-i18n="t.complex">Nombres complexes</li></ul>
+            <div class="actions">
+              <a class="btn play" href="jeux/spacewar/index.html" data-i18n="btn.play">Jouer dans le navigateur</a>
+              <a class="btn" href="https://github.com/Nahil-tech/SpaceWar" data-i18n="btn.code">Code source</a>
+            </div>
+            <p class="note" data-i18n="p.spacewar.note">Joueur 1 : flèches et clic gauche. Joueur 2 : Z Q S D et espace. Échap : retour au menu.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="intro" data-i18n="contact.intro">Pour me contacter, le plus simple est LinkedIn. Mon code est sur GitHub.</p>
+      <div class="actions">
+        <a class="btn main" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
+        <a class="btn" href="https://github.com/Nahil-tech"><span class="ico" style="--i:url(icons/github.svg)"></span>GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
-  <div class="wrap">© Nahil Azrar</div>
+  <div class="wrap">© 2026 Nahil Azrar</div>
 </footer>
+
+<script src="i18n.js"></script>
 </body>
 </html>
