@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jouer — Nahil Azrar</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="game-page">
+<header class="game-bar">
+  <a href="../../index.html" class="back">← Retour aux projets</a>
+  <span id="title"></span>
+</header>
+<main class="game-main">
+  <div id="status" class="status">Chargement du jeu…</div>
+  <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+  <p class="hint">Cliquez sur le jeu pour lui donner le focus avant d'utiliser le clavier. Jeu prévu pour un ordinateur (clavier et souris).</p>
+</main>
+<script>
+  var canvas = document.getElementById('canvas');
+  var statusEl = document.getElementById('status');
+  document.getElementById('title').textContent = document.title.split(' — ')[0];
+  canvas.addEventListener('click', function () { canvas.focus(); });
+  var Module = {
+    canvas: canvas,
+    print: function (t) { console.log(t); },
+    printErr: function (t) { console.warn(t); },
+    setStatus: function (t) {
+      if (t) { statusEl.textContent = t.replace(/\(.*\)/, '').trim() || 'Chargement du jeu…'; statusEl.style.display = 'block'; }
+      else { statusEl.style.display = 'none'; canvas.focus(); }
+    },
+    monitorRunDependencies: function (left) { if (!left) Module.setStatus(''); }
+  };
+  window.onerror = function () { statusEl.style.display = 'block'; statusEl.textContent = 'Une erreur est survenue. Rechargez la page.'; };
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

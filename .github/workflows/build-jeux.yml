@@ -1,0 +1,47 @@
+name: Compiler les jeux pour le web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "build/**"
+      - ".github/workflows/build-jeux.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupérer SpaceWar
+        uses: actions/checkout@v4
+        with:
+          repository: Nahil-tech/SpaceWar
+          path: sources/SpaceWar
+
+      - name: Récupérer Eldoria
+        uses: actions/checkout@v4
+        with:
+          repository: Nahil-tech/Eldoria
+          path: sources/Eldoria
+
+      - name: Récupérer Grapic
+        uses: actions/checkout@v4
+        with:
+          repository: ucacaxm/grapic
+          ref: 2e3e193e84676d33f9f4060b4d802137b655fb53
+          path: sources/grapic
+
+      - name: Installer Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Compiler
+        run: build/build.sh sources/SpaceWar sources/Eldoria sources/grapic out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeux
+          path: out

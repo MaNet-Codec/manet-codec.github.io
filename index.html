@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahil Azrar — Projets</title>
+<meta name="description" content="Projets de Nahil Azrar, étudiant en licence informatique à l'Université Claude Bernard Lyon 1 : jeux en C++ jouables en ligne et application web Python/PostgreSQL.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Nahil Azrar</h1>
+    <p class="role">Étudiant en licence informatique — Université Claude Bernard Lyon 1</p>
+    <p>Voici mes projets universitaires. Les deux jeux en C++ ont été compilés en WebAssembly : vous pouvez y jouer directement dans votre navigateur.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/Nahil-tech">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
+    </div>
+  </header>
+
+  <h2 class="section">Projets</h2>
+  <section class="projects">
+
+    <article class="project">
+      <img src="images/eldoria.png" alt="Capture d'écran d'Eldoria : un village au printemps avec le panneau de statistiques">
+      <div class="body">
+        <p class="meta">L2 · 2026 · projet en binôme avec Ayoub Mahjoub</p>
+        <h3>Eldoria</h3>
+        <p>City-builder médiéval en temps réel : gestion du bois, de la pierre et de la nourriture, construction et amélioration de bâtiments, population et cycle des saisons qui influence la production.</p>
+        <ul class="tags"><li>C++17</li><li>SDL2</li><li>Architecture MVC</li><li>POO</li><li>CMake</li><li>Tests unitaires</li></ul>
+        <div class="links">
+          <a class="btn primary" href="jeux/eldoria/index.html">▶ Jouer</a>
+          <a class="btn" href="https://github.com/Nahil-tech/Eldoria">Code source</a>
+        </div>
+        <p class="note">Se joue à la souris : choisissez un bâtiment à droite puis cliquez sur la carte. Échap annule la sélection.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <img src="images/morpion.png" alt="Capture d'écran du Morpion RPG : une partie en mode avancé">
+      <div class="body">
+        <p class="meta">L2 · 2025</p>
+        <h3>Morpion RPG</h3>
+        <p>Morpion revisité avec des mécaniques de jeu de rôle : équipes de personnages avec des statistiques, mode avancé avec combats et sorts, statistiques des parties. Base de données conçue à partir d'un schéma entité/association.</p>
+        <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>Jinja2</li><li>MVC</li></ul>
+        <div class="links">
+          <a class="btn" href="https://github.com/Nahil-tech/Tic-tac-toe">Code source</a>
+        </div>
+        <p class="note">Application web avec serveur Python et base PostgreSQL : à lancer en local (instructions dans le dépôt).</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <img src="images/spacewar_multi.png" alt="Capture d'écran de SpaceWar : deux vaisseaux s'affrontent">
+      <div class="body">
+        <p class="meta">L1 · 2025 · premier projet de programmation</p>
+        <h3>SpaceWar</h3>
+        <p>Jeu de vaisseaux spatiaux en solo ou à deux joueurs : lasers, aliens, bonus, score et vies. Déplacements par forces et frottement, rotations avec les nombres complexes, interpolation et collisions.</p>
+        <ul class="tags"><li>C++</li><li>Grapic / SDL2</li><li>Physique</li><li>Nombres complexes</li></ul>
+        <div class="links">
+          <a class="btn primary" href="jeux/spacewar/index.html">▶ Jouer</a>
+          <a class="btn" href="https://github.com/Nahil-tech/SpaceWar">Code source</a>
+        </div>
+        <p class="note">Joueur 1 : flèches + clic gauche · Joueur 2 : Z Q S D + espace · Échap : menu.</p>
+      </div>
+    </article>
+
+  </section>
+</div>
+<footer>
+  <div class="wrap">© Nahil Azrar</div>
+</footer>
+</body>
+</html>
