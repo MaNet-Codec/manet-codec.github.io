@@ -39,7 +39,6 @@
     "path.l2.desc": "Application design in C++ and web programming with databases: the Eldoria and Morpion RPG projects.",
     "path.l1.title": "Bachelor's degree in computer science, year 1",
     "path.l1.desc": "Programming fundamentals and mathematics for computer science: my first project, SpaceWar.",
-    "path.lycee.when": "Until 2024",
     "path.lycee.title": "French baccalauréat",
     "path.lycee.where": "International high school, Ferney-Voltaire",
     "projects.title": "Projects",
@@ -60,7 +59,7 @@
     "t.complex": "Complex numbers",
     "p.spacewar.note": "Player 1: arrow keys and left click. Player 2: Z Q S D and space. Esc: back to the menu.",
     "contact.title": "Contact",
-    "contact.intro": "The easiest way to reach me is LinkedIn. My code is on GitHub."
+    "contact.intro": "You can reach me by email or on LinkedIn. My code is on GitHub."
   };
   var meta = {
     fr: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
