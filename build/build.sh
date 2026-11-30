@@ -35,7 +35,21 @@ h = p.replace('Grapic.cpp', 'Grapic.h')
 t = open(h).read()
 t, n = re.subn(r'SDL_WindowFlags flag;', 'SDL_WindowFlags flag = (SDL_WindowFlags)0;', t, count=1)
 assert n == 1, "winInit introuvable"
+# Comportement de la version web de Grapic utilisée en TP :
+#  - une touche maintenue reste « appuyée » (indispensable pour piloter le vaisseau) ;
+t, n = re.subn(r'return \(g\.keyHasBeenPressed\(key\)\);[^\n]*',
+               'int r = g.keyHasBeenPressed(key); return r || SDL_GetKeyboardState(NULL)[SDL_GetScancodeFromKey(key)];', t, count=1)
+assert n == 1, "isKeyPressed introuvable"
+#  - un menu ne renvoie un choix qu'au moment du clic (sinon le jeu démarre seul et Échap ne ramène pas au menu).
+t, n = re.subn(r'\bint m_select;', 'mutable int m_select;', t, count=1)
+assert n == 1, "Menu::m_select introuvable"
 open(h, 'w').write(t)
+c = open(p).read()
+c, n1 = re.subn(r'Menu::Menu\(\) : m_select\(0\)', 'Menu::Menu() : m_select(-1)', c, count=1)
+c, n2 = re.subn(r'int Menu::select\(\) const\s*\{\s*return m_select;\s*\}',
+                'int Menu::select() const\n{\n    int s = m_select;\n    m_select = -1;\n    return s;\n}', c, count=1)
+assert n1 == 1 and n2 == 1, "Menu introuvable"
+open(p, 'w').write(c)
 PY
 
 mkdir -p "$OUT/spacewar"
