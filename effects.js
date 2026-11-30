@@ -17,19 +17,53 @@
     reveal.forEach(function (el) { io.observe(el); });
   }
 
-  // Trait sous les titres + lien actif dans la navigation
-  var sections = document.querySelectorAll("main section[id]");
+  // Barre de menu : pastille qui suit la section active, menu mobile
+  var menu = document.getElementById("menu");
+  var pill = menu && menu.querySelector(".pill");
   var links = {};
-  document.querySelectorAll(".nav ul a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if (menu) menu.querySelectorAll("a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var current = "top";
+  function movePill() {
+    var a = links[current];
+    if (!pill || !a) return;
+    pill.style.left = (a.parentElement.offsetLeft + a.offsetLeft) + "px";
+    pill.style.width = a.offsetWidth + "px";
+    pill.style.opacity = "1";
+  }
+  function setActive(id) {
+    if (!links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", k === id); });
+    movePill();
+  }
+  window.addEventListener("resize", movePill);
+  document.addEventListener("langchange", function () { requestAnimationFrame(movePill); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  setActive("top");
+
+  var burger = document.querySelector(".burger");
+  if (burger && menu) {
+    var close = function () { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
+    burger.addEventListener("click", function () {
+      var open = !menu.classList.contains("open");
+      menu.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
+  // Trait sous les titres + section active
+  var watched = document.querySelectorAll("#top, main section[id]");
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add("seen");
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", k === e.target.id); });
+        setActive(e.target.id);
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { so.observe(s); });
+    watched.forEach(function (s) { so.observe(s); });
   }
 
   // Ligne du parcours qui se remplit en descendant

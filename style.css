@@ -63,16 +63,56 @@ img { max-width: 100%; display: block; }
   0%, 30%, 100% { fill-opacity: .7; filter: none; }
   8% { fill: #ffffff; fill-opacity: 1; filter: drop-shadow(0 0 7px var(--live)); }
 }
-.nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; }
-.nav ul a { color: var(--mute); text-decoration: none; font-size: .95rem; }
-.nav ul a:hover { color: var(--text); }
+/* Barre de menu : une pastille qui glisse sous la section active */
+.menu {
+  position: relative; display: flex; gap: 2px; list-style: none; margin: 0 0 0 auto; padding: 5px;
+  border: 1px solid var(--wire); border-radius: 999px; background: color-mix(in srgb, var(--deep) 80%, transparent);
+}
+.menu li { position: relative; z-index: 1; }
+.menu a { display: block; padding: 7px 14px; border-radius: 999px; color: var(--mute); text-decoration: none; font-size: .93rem; transition: color .2s; }
+.menu a:hover { color: var(--text); }
+.menu a.active { color: var(--night); font-weight: 600; }
+.menu .pill {
+  position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px;
+  background: var(--signal); box-shadow: 0 0 18px color-mix(in srgb, var(--signal) 45%, transparent);
+  opacity: 0; transition: left .35s cubic-bezier(.3,.7,.2,1), width .35s cubic-bezier(.3,.7,.2,1), opacity .2s;
+}
+@media (prefers-reduced-motion: reduce) { .menu .pill { transition: none; } }
 .lang { display: flex; border: 1px solid var(--wire); border-radius: 999px; overflow: hidden; }
 .lang button {
+  display: flex; align-items: center; gap: 6px;
   background: none; border: 0; color: var(--mute); font: 600 .8rem/1 var(--body);
   padding: 7px 11px; cursor: pointer;
 }
+.lang svg { width: 16px; height: 11px; border-radius: 2px; }
 .lang button[aria-pressed="true"] { background: var(--signal); color: var(--night); }
-@media (max-width: 760px) { .nav ul { display: none; } .lang { margin-left: auto; } }
+.burger { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 920px) {
+  .logo span { display: none; }
+  .menu {
+    display: none; position: absolute; top: 64px; left: 16px; right: 16px; flex-direction: column; gap: 4px;
+    border-radius: 18px; padding: 10px; background: var(--deep); box-shadow: 0 20px 40px rgba(0,0,0,.45);
+  }
+  .menu.open { display: flex; }
+  .menu a { padding: 12px 16px; font-size: 1.05rem; }
+  .menu .pill { display: none; }
+  .menu a.active { background: var(--signal); }
+  .lang { margin-left: auto; }
+  .burger {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid var(--wire); background: var(--deep); cursor: pointer;
+  }
+  .burger > span:first-child, .burger > span:first-child::before, .burger > span:first-child::after {
+    display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--text); position: relative; transition: transform .2s, background .2s;
+  }
+  .burger > span:first-child::before, .burger > span:first-child::after { content: ""; position: absolute; left: 0; }
+  .burger > span:first-child::before { top: -6px; }
+  .burger > span:first-child::after { top: 6px; }
+  .burger[aria-expanded="true"] > span:first-child { background: transparent; }
+  .burger[aria-expanded="true"] > span:first-child::before { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] > span:first-child::after { transform: translateY(-6px) rotate(-45deg); }
+}
 
 /* ===================== En-tête ===================== */
 .hero { padding: 88px 0 56px; position: relative; isolation: isolate; }
@@ -235,5 +275,3 @@ h2::after {
   .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--n, 0) * 45ms); }
   .js [data-reveal].in { opacity: 1; transform: none; }
 }
-.nav ul a.active { color: var(--text); }
-.nav ul a.active::after { content: ""; display: block; height: 2px; margin-top: 4px; border-radius: 2px; background: var(--signal); }

@@ -2,6 +2,8 @@
 // ce fichier ne contient que l'anglais.
 (function () {
   var en = {
+    "nav.home": "Home",
+    "nav.menu": "Menu",
     "nav.about": "About",
     "nav.skills": "Skills",
     "nav.path": "Education",
@@ -93,6 +95,7 @@
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
     try { localStorage.setItem("lang", lang); } catch (e) {}
+    document.dispatchEvent(new Event("langchange"));
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {

@@ -15,17 +15,20 @@
 <nav class="nav" aria-label="Navigation principale">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nahil Azrar, retour en haut"><svg class="dots small" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg><span>Nahil Azrar</span></a>
-    <ul>
+    <ul class="menu" id="menu">
+      <li><a href="#top" data-i18n="nav.home">Accueil</a></li>
       <li><a href="#a-propos" data-i18n="nav.about">À propos</a></li>
       <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
       <li><a href="#parcours" data-i18n="nav.path">Parcours</a></li>
       <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="pill" aria-hidden="true"></li>
     </ul>
     <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="true"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#2b4aa6"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#e1323b"/></svg>FR</button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#1f3a8a"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#d6283b" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#d6283b" stroke-width="6"/></svg>EN</button>
     </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span class="sr" data-i18n="nav.menu">Menu</span></button>
   </div>
 </nav>
 
