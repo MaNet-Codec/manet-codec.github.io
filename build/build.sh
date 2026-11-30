@@ -9,7 +9,7 @@ GRAPIC=$3
 OUT=$4
 HERE=$(cd "$(dirname "$0")" && pwd)
 
-SDL_FLAGS=(-sUSE_SDL=2 -sUSE_SDL_IMAGE=2 '-sSDL2_IMAGE_FORMATS=["png","jpg"]' -sUSE_SDL_TTF=2)
+SDL_FLAGS=(-sUSE_SDL=2 -sUSE_SDL_IMAGE=2 '-sSDL2_IMAGE_FORMATS=["png","jpg","svg"]' -sUSE_SDL_TTF=2)
 WEB_FLAGS=(-O2 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=8MB --shell-file "$HERE/shell.html")
 
 # ---------- SpaceWar (Grapic) ----------
@@ -25,7 +25,17 @@ s = "#ifdef __EMSCRIPTEN__\n#include <emscripten.h>\n#endif\n" + s
 s, n = re.subn(r'(bool Grapic::display\(\)\s*\{[^}]*?SDL_RenderPresent\(m_renderer\);)',
                r'\1\n#ifdef __EMSCRIPTEN__\n    emscripten_sleep(0);\n#endif', s, count=1)
 assert n == 1, "Grapic::display introuvable"
+# Dans le navigateur, Échap et Q ne doivent pas fermer le jeu (Échap sert de touche menu, Q au joueur 2).
+s, n = re.subn(r'if \(\(event\.key\.keysym\.sym == SDLK_ESCAPE\) \|\| \(event\.key\.keysym\.sym == SDLK_q && press_q_quit\)\)',
+               'if (false)', s, count=1)
+assert n == 1, "gestion de la touche Echap introuvable"
 open(p, 'w').write(s)
+# Correction : la variable flag de winInit n'est pas initialisée hors plein écran.
+h = p.replace('Grapic.cpp', 'Grapic.h')
+t = open(h).read()
+t, n = re.subn(r'SDL_WindowFlags flag;', 'SDL_WindowFlags flag = (SDL_WindowFlags)0;', t, count=1)
+assert n == 1, "winInit introuvable"
+open(h, 'w').write(t)
 PY
 
 mkdir -p "$OUT/spacewar"
