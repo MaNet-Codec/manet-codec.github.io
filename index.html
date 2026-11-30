@@ -7,13 +7,14 @@
 <meta name="description" content="Portfolio de Nahil Azrar, étudiant en licence informatique à l'Université Claude Bernard Lyon 1 : compétences, parcours et projets jouables dans le navigateur.">
 <meta name="theme-color" content="#0e1828">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav class="nav" aria-label="Navigation principale">
   <div class="wrap">
-    <a class="logo" href="#top">Nahil Azrar</a>
+    <a class="logo" href="#top" aria-label="Nahil Azrar, retour en haut"><svg class="dots small" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg><span>Nahil Azrar</span></a>
     <ul>
       <li><a href="#a-propos" data-i18n="nav.about">À propos</a></li>
       <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
@@ -40,8 +41,8 @@
       </div>
     </div>
     <div class="portrait">
-      <span class="initials" aria-hidden="true">NA</span>
-      <!-- <img src="images/portrait.jpg" alt="Portrait de Nahil Azrar"> -->
+      <svg class="dots big" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg>
+      <!-- Photo à venir : <img src="images/portrait.jpg" alt="Portrait de Nahil Azrar"> -->
     </div>
   </div>
 
@@ -77,40 +78,20 @@
     <div class="wrap">
       <h2 data-i18n="skills.title">Compétences</h2>
       <p class="intro" data-i18n="skills.intro">Les langages et outils que j'ai utilisés dans mes cours et mes projets.</p>
-      <div class="skills">
-        <div>
-          <h3 data-i18n="skills.prog">Programmation</h3>
-          <ul>
-            <li><span class="ico" style="--i:url(icons/cplusplus.svg)"></span><div>C++<small data-i18n="skills.cpp">POO, SDL2, CMake</small></div></li>
-            <li><span class="ico" style="--i:url(icons/python.svg)"></span><div>Python<small data-i18n="skills.python">Application web en MVC</small></div></li>
-            <li><span class="ico" style="--i:url(icons/ocaml.svg)"></span><div>OCaml<small data-i18n="skills.ocaml">Programmation fonctionnelle</small></div></li>
-            <li><span class="dot"></span><div>Prolog<small data-i18n="skills.prolog">Programmation logique</small></div></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="skills.data">Données et web</h3>
-          <ul>
-            <li><span class="ico" style="--i:url(icons/postgresql.svg)"></span><div>SQL / PostgreSQL<small data-i18n="skills.sql">Modélisation entité/association</small></div></li>
-            <li><span class="ico" style="--i:url(icons/html5.svg)"></span><div>HTML / CSS</div></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="skills.net">Réseaux et systèmes</h3>
-          <ul>
-            <li><span class="dot"></span><div><span data-i18n="skills.cisco">Réseaux Cisco</span><small data-i18n="skills.ccna">CCNA 1, en cours</small></div></li>
-            <li><span class="dot"></span><div><span data-i18n="skills.archi">Architecture des ordinateurs</span><small data-i18n="skills.archi.d">Portes logiques, circuits</small></div></li>
-            <li><span class="ico" style="--i:url(icons/linux.svg)"></span><div>Linux</div></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="skills.tools">Outils</h3>
-          <ul>
-            <li><span class="ico" style="--i:url(icons/git.svg)"></span><div>Git</div></li>
-            <li><span class="ico" style="--i:url(icons/github.svg)"></span><div>GitHub<small>Actions, Pages</small></div></li>
-            <li><span class="ico" style="--i:url(icons/cmake.svg)"></span><div>CMake</div></li>
-          </ul>
-        </div>
-      </div>
+      <ul class="skills">
+        <li data-reveal style="--n:0"><span class="ico" style="--i:url(icons/cplusplus.svg)"></span><span class="name">C++</span><span class="cat" data-i18n="skills.cat.prog">Programmation</span></li>
+        <li data-reveal style="--n:1"><span class="ico" style="--i:url(icons/python.svg)"></span><span class="name">Python</span><span class="cat" data-i18n="skills.cat.prog">Programmation</span></li>
+        <li data-reveal style="--n:2"><span class="ico" style="--i:url(icons/ocaml.svg)"></span><span class="name">OCaml</span><span class="cat" data-i18n="skills.cat.func">Fonctionnel</span></li>
+        <li data-reveal style="--n:3"><span class="ico" style="--i:url(icons/prolog.svg)"></span><span class="name">Prolog</span><span class="cat" data-i18n="skills.cat.logic">Logique</span></li>
+        <li data-reveal style="--n:4"><span class="ico" style="--i:url(icons/postgresql.svg)"></span><span class="name">SQL / PostgreSQL</span><span class="cat" data-i18n="skills.cat.data">Bases de données</span></li>
+        <li data-reveal style="--n:5"><span class="ico" style="--i:url(icons/html5.svg)"></span><span class="name">HTML / CSS</span><span class="cat" data-i18n="skills.cat.web">Web</span></li>
+        <li data-reveal style="--n:6"><span class="ico" style="--i:url(icons/network.svg)"></span><span class="name" data-i18n="skills.n.cisco">Réseaux Cisco</span><span class="cat" data-i18n="skills.cat.ccna">CCNA 1, en cours</span></li>
+        <li data-reveal style="--n:7"><span class="ico" style="--i:url(icons/gate.svg)"></span><span class="name" data-i18n="skills.n.archi">Architecture</span><span class="cat" data-i18n="skills.cat.archi">Portes logiques, circuits</span></li>
+        <li data-reveal style="--n:8"><span class="ico" style="--i:url(icons/linux.svg)"></span><span class="name">Linux</span><span class="cat" data-i18n="skills.cat.sys">Système</span></li>
+        <li data-reveal style="--n:9"><span class="ico" style="--i:url(icons/git.svg)"></span><span class="name">Git</span><span class="cat" data-i18n="skills.cat.tool">Versionnage</span></li>
+        <li data-reveal style="--n:10"><span class="ico" style="--i:url(icons/github.svg)"></span><span class="name">GitHub</span><span class="cat" data-i18n="skills.cat.gh">Actions, Pages</span></li>
+        <li data-reveal style="--n:11"><span class="ico" style="--i:url(icons/cmake.svg)"></span><span class="name">CMake</span><span class="cat" data-i18n="skills.cat.build">Compilation C++</span></li>
+      </ul>
     </div>
   </section>
 
@@ -118,7 +99,7 @@
     <div class="wrap">
       <h2 data-i18n="path.title">Parcours</h2>
       <p class="intro" data-i18n="path.intro">De Ferney-Voltaire à Lyon, en gardant la région genevoise en ligne de mire.</p>
-      <ol class="path" reversed>
+      <ol class="path" reversed data-progress>
         <li class="now">
           <span class="when" data-i18n="path.l3.when">2026 – 2027, en cours</span>
           <h3 data-i18n="path.l3.title">Licence 3 informatique</h3>
@@ -152,7 +133,7 @@
       <p class="intro" data-i18n="projects.intro">Les deux jeux en C++ ont été compilés en WebAssembly : ils se lancent dans le navigateur, sans rien installer.</p>
       <div class="projects">
 
-        <article class="project">
+        <article class="project" data-reveal>
           <a class="shot" href="jeux/eldoria/index.html" tabindex="-1"><img src="images/eldoria.png" alt="Eldoria : un village au printemps, avec le panneau des ressources et de la population" loading="lazy"></a>
           <div>
             <p class="when" data-i18n="p.eldoria.when">Licence 2, 2026. Projet en binôme avec Ayoub Mahjoub.</p>
@@ -166,7 +147,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-reveal>
           <a class="shot" href="https://github.com/Nahil-tech/Tic-tac-toe" tabindex="-1"><img src="images/morpion.png" alt="Morpion RPG : une partie en mode avancé, avec les personnages sur la grille" loading="lazy"></a>
           <div>
             <p class="when" data-i18n="p.morpion.when">Licence 2, 2025.</p>
@@ -180,7 +161,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-reveal>
           <a class="shot" href="jeux/spacewar/index.html" tabindex="-1"><img src="images/spacewar_multi.png" alt="SpaceWar : deux vaisseaux face à face, avec leurs vies" loading="lazy"></a>
           <div>
             <p class="when" data-i18n="p.spacewar.when">Licence 1, 2025. Mon premier projet.</p>
@@ -217,5 +198,6 @@
 </footer>
 
 <script src="i18n.js"></script>
+<script src="effects.js"></script>
 </body>
 </html>
