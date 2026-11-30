@@ -12,6 +12,7 @@
     "hero.lead": "Third-year computer science student at Université Lyon 1, focusing on networks, cloud and cybersecurity.",
     "hero.cta": "See my projects",
     "hero.scroll": "Scroll",
+    "hero.alt": "Portrait of Nahil Azrar",
     "route.lyon": "Université Claude Bernard Lyon 1",
     "route.gex": "Home",
     "route.geneve": "Where I want to work",
@@ -83,12 +84,15 @@
           desc: "Portfolio of Nahil Azrar, computer science student at Université Claude Bernard Lyon 1: skills, education and projects playable in the browser." }
   };
   var nodes = document.querySelectorAll("[data-i18n]");
+  var altNodes = document.querySelectorAll("[data-i18n-alt]");
+  altNodes.forEach(function (n) { n.dataset.frAlt = n.alt; });
   var fr = {};
   nodes.forEach(function (n) { fr[n.dataset.i18n] = n.textContent; });
 
   function apply(lang) {
     var dict = lang === "en" ? en : fr;
     nodes.forEach(function (n) { var t = dict[n.dataset.i18n]; if (t) n.textContent = t; });
+    altNodes.forEach(function (n) { var t = lang === "en" ? en[n.dataset.i18nAlt] : n.dataset.frAlt; if (t) n.alt = t; });
     document.documentElement.lang = lang;
     document.title = meta[lang].title;
     document.querySelector('meta[name="description"]').content = meta[lang].desc;
