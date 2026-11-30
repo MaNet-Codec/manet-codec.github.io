@@ -8,9 +8,17 @@
 <meta name="theme-color" content="#0e1828">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<script>
+  document.documentElement.classList.add("js", "loading");
+  setTimeout(function () { var h = document.documentElement; if (h.classList.contains("loading")) { h.classList.remove("loading"); h.classList.add("ready"); } }, 4000);
+</script>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<div class="loader" aria-hidden="true">
+  <svg class="dots load" viewBox="0 0 220 100"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg>
+  <div class="bar"><span></span></div>
+</div>
 
 <nav class="nav" aria-label="Navigation principale">
   <div class="wrap">
@@ -39,15 +47,15 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Nahil<br>Azrar</h1>
-      <p class="lead" data-i18n="hero.lead">Étudiant en troisième année de licence informatique à Lyon 1, tourné vers les réseaux, le cloud et la cybersécurité.</p>
-      <div class="actions">
+      <h1><span class="line"><span>Nahil</span></span><span class="line"><span>Azrar</span></span></h1>
+      <p class="lead enter" style="--d:.35s" data-i18n="hero.lead">Étudiant en troisième année de licence informatique à Lyon 1, tourné vers les réseaux, le cloud et la cybersécurité.</p>
+      <div class="actions enter" style="--d:.5s">
         <a class="btn main" href="#projets" data-i18n="hero.cta">Voir mes projets</a>
         <a class="btn" href="https://github.com/Nahil-tech"><span class="ico" style="--i:url(icons/github.svg)"></span>GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/nahil-azrar-bb0967351">LinkedIn</a>
       </div>
     </div>
-    <div class="portrait">
+    <div class="portrait enter" style="--d:.2s">
       <svg class="dots big" viewBox="0 0 220 100" role="img" aria-label="Logo AN"><circle cx="50" cy="10" r="7.2" style="--c:2"/><circle cx="30" cy="30" r="7.2" style="--c:1"/><circle cx="70" cy="30" r="7.2" style="--c:3"/><circle cx="10" cy="50" r="7.2" style="--c:0"/><circle cx="90" cy="50" r="7.2" style="--c:4"/><circle cx="10" cy="70" r="7.2" style="--c:0"/><circle class="hl" cx="30" cy="70" r="7.2" style="--c:1"/><circle class="hl" cx="50" cy="70" r="7.2" style="--c:2"/><circle class="hl" cx="70" cy="70" r="7.2" style="--c:3"/><circle cx="90" cy="70" r="7.2" style="--c:4"/><circle cx="10" cy="90" r="7.2" style="--c:0"/><circle cx="90" cy="90" r="7.2" style="--c:4"/><circle cx="130" cy="10" r="7.2" style="--c:6"/><circle cx="210" cy="10" r="7.2" style="--c:10"/><circle cx="130" cy="30" r="7.2" style="--c:6"/><circle class="hl" cx="150" cy="30" r="7.2" style="--c:7"/><circle cx="210" cy="30" r="7.2" style="--c:10"/><circle cx="130" cy="50" r="7.2" style="--c:6"/><circle class="hl" cx="170" cy="50" r="7.2" style="--c:8"/><circle cx="210" cy="50" r="7.2" style="--c:10"/><circle cx="130" cy="70" r="7.2" style="--c:6"/><circle class="hl" cx="190" cy="70" r="7.2" style="--c:9"/><circle cx="210" cy="70" r="7.2" style="--c:10"/><circle cx="130" cy="90" r="7.2" style="--c:6"/><circle cx="210" cy="90" r="7.2" style="--c:10"/></svg>
       <!-- Photo à venir : <img src="images/portrait.jpg" alt="Portrait de Nahil Azrar"> -->
     </div>
@@ -59,9 +67,9 @@
       <circle class="packet" r="5">
         <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#cable"/></animateMotion>
       </circle>
-      <circle class="node" cx="20" cy="40" r="9"/>
-      <circle class="node" cx="870" cy="40" r="9"/>
-      <circle class="node" cx="1100" cy="40" r="9"/>
+      <circle class="node n1" cx="20" cy="40" r="9"/>
+      <circle class="node n2" cx="870" cy="40" r="9"/>
+      <circle class="node n3" cx="1100" cy="40" r="9"/>
       <text class="city" x="20" y="16" text-anchor="start">Lyon</text>
       <text x="20" y="74" text-anchor="start" data-i18n="route.lyon">Université Claude Bernard Lyon 1</text>
       <text class="city" x="870" y="16" text-anchor="middle">Gex</text>
@@ -70,6 +78,7 @@
       <text x="1100" y="74" text-anchor="end" data-i18n="route.geneve">Où je veux travailler</text>
     </svg>
   </div>
+  <a class="scroll-cue" href="#a-propos"><span class="track"><span></span></span><span data-i18n="hero.scroll">Défiler</span></a>
 </header>
 
 <main>
@@ -244,7 +253,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=5"></script>
-<script src="effects.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script src="effects.js?v=7"></script>
 </body>
 </html>

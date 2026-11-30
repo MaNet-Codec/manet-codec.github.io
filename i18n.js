@@ -11,6 +11,7 @@
     "nav.contact": "Contact",
     "hero.lead": "Third-year computer science student at Université Lyon 1, focusing on networks, cloud and cybersecurity.",
     "hero.cta": "See my projects",
+    "hero.scroll": "Scroll",
     "route.lyon": "Université Claude Bernard Lyon 1",
     "route.gex": "Home",
     "route.geneve": "Where I want to work",

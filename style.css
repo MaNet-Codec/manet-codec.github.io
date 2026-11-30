@@ -115,7 +115,16 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===================== En-tête ===================== */
-.hero { padding: 88px 0 56px; position: relative; isolation: isolate; }
+.hero {
+  padding: 72px 0 40px; position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100vh - 64px); min-height: calc(100svh - 64px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+/* halo qui suit la souris */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 35%), rgba(108,180,255,.10), transparent 60%);
+}
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background-image: radial-gradient(rgba(108,180,255,.35) 1px, transparent 1.5px);
@@ -276,3 +285,58 @@ h2::after {
   .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--n, 0) * 45ms); }
   .js [data-reveal].in { opacity: 1; transform: none; }
 }
+
+/* ===================== Écran de chargement ===================== */
+.loader { display: none; }
+.js .loader {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 28px;
+  background: var(--night); transition: opacity .6s ease, visibility .6s;
+}
+.loader .dots { width: min(46vw, 240px); }
+.loader .dots circle { animation: boot 1.1s ease-out both; animation-delay: calc(var(--c) * 0.07s); }
+@keyframes boot {
+  0% { fill-opacity: 0; transform: scale(.3); }
+  55% { fill: #fff; fill-opacity: 1; filter: drop-shadow(0 0 8px var(--signal)); }
+  100% { fill-opacity: 1; transform: none; }
+}
+.loader .dots circle { transform-box: fill-box; transform-origin: center; }
+.loader .bar { width: 140px; height: 3px; border-radius: 3px; background: var(--wire); overflow: hidden; }
+.loader .bar span { display: block; height: 100%; width: 40%; border-radius: 3px; background: var(--signal); animation: scan 1s ease-in-out infinite; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+html.ready .loader { opacity: 0; visibility: hidden; }
+html.loading body { overflow: hidden; }
+
+/* ===================== Entrée de la première page ===================== */
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.hero h1 .line > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 .line > span { transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.75,.15,1); }
+  .js .hero h1 .line:nth-child(2) > span { transition-delay: .1s; }
+  .js.ready .hero h1 .line > span { transform: none; }
+  .js .enter { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--d, 0s); }
+  .js .portrait.enter { transform: scale(.94); }
+  .js.ready .enter { opacity: 1; transform: none; }
+  .js .route .cable { stroke-dasharray: 1100; stroke-dashoffset: 1100; transition: stroke-dashoffset 1.6s ease .5s; }
+  .js.ready .route .cable { stroke-dashoffset: 0; }
+  .js .route .node, .js .route text { opacity: 0; transition: opacity .5s ease; }
+  .js.ready .route .node, .js.ready .route text { opacity: 1; }
+  .js.ready .route .n2, .js.ready .route text:nth-of-type(3), .js.ready .route text:nth-of-type(4) { transition-delay: 1.5s; }
+  .js.ready .route .n3, .js.ready .route text:nth-of-type(5), .js.ready .route text:nth-of-type(6) { transition-delay: 1.8s; }
+  .js.ready .route .n1, .js.ready .route text:nth-of-type(1), .js.ready .route text:nth-of-type(2) { transition-delay: .5s; }
+  .js .route .packet { opacity: 0; transition: opacity .4s ease 2.1s; }
+  .js.ready .route .packet { opacity: 1; }
+}
+
+/* Indication « défiler » */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--mute); font-size: .8rem; text-decoration: none;
+}
+.scroll-cue .track { width: 22px; height: 34px; border: 2px solid var(--wire); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
+.scroll-cue .track span { width: 4px; height: 7px; border-radius: 2px; background: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue .track span { animation: wheel 1.6s ease-in-out infinite; }
+}
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+@media (max-height: 640px), (max-width: 600px) { .scroll-cue { display: none; } }

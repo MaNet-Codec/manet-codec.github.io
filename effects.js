@@ -1,7 +1,26 @@
 // Petites animations au défilement : apparition des éléments, trait sous les titres,
 // ligne du parcours qui se remplit et lien actif dans la navigation.
 (function () {
-  document.documentElement.classList.add("js");
+  var html = document.documentElement;
+  html.classList.add("js");
+
+  // Écran de chargement : on le garde au moins 1,1 s pour laisser le logo s'allumer
+  var t0 = performance.now();
+  function ready() {
+    var wait = Math.max(0, 1100 - (performance.now() - t0));
+    setTimeout(function () { html.classList.remove("loading"); html.classList.add("ready"); }, wait);
+  }
+  if (document.readyState === "complete") ready(); else window.addEventListener("load", ready);
+
+  // Halo qui suit la souris dans l'en-tête
+  var hero = document.querySelector(".hero");
+  if (hero && window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", function (ev) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+      hero.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    });
+  }
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Apparition des tuiles et des projets, une seule fois
